@@ -8,8 +8,16 @@
 	<br>
 		<form action="" method="post" align="left">
 		{% csrf_token %}
+          <select name="lang" id="langSelect" class="submit" style="width:160px;height:42px;margin-right:8px">
+            <option value="en" selected>English</option>
+            <option value="hi">Hindi</option>
+            <option value="te">Telugu</option>
+            <option value="ta">Tamil</option>
+            <option value="kn">Kannada</option>
+            <option value="ml">Malayalam</option>
+          </select>
 					<input type="text" name="sen" class="mytext" id="speechToText" placeholder="">
-					<button type="button" name="button" class="mic" onclick="record()"><img src="{% static 'mic3.png' %}" height="32px" width="38px" /></button>
+					<button type="button" name="button" class="mic" onclick="record()"><img src="{% static 'mic.png' %}" height="32px" width="22px" /></button>
 		  			&nbsp&nbsp&nbsp&nbsp
 		  			<input type="submit" name="submit" class="submit">
 
@@ -54,7 +62,9 @@
 	//webkitSpeechRecognition api for speech to text conversion
 	function record(){
 		var recognition = new webkitSpeechRecognition();
-		recognition.lang='en-IN';
+		var langSel = document.getElementById('langSelect').value || 'en';
+		var langMap = { en: 'en-IN', hi: 'hi-IN', te: 'te-IN', ta: 'ta-IN', kn: 'kn-IN', ml: 'ml-IN' };
+		recognition.lang = langMap[langSel] || 'en-IN';
 
 		recognition.onresult = function(event){
 			console.log(event)

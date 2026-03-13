@@ -129,3 +129,41 @@ STATIC_URL = '/static/'
 STATICFILES_DIRS = [    
     os.path.join(BASE_DIR,"assets"),
 ]
+
+# Sign alias configuration
+SIGN_PHRASE_MAP = {
+    "good morning": "Hello",
+    "good afternoon": "Hello",
+    "good evening": "Hello",
+    "thank you": "Thank You"
+}
+
+SIGN_WORD_ALIAS_MAP = {
+    "morning": "Hello",
+    "afternoon": "Hello",
+    "evening": "Hello",
+    "goodbye": "Bye",
+    "bye": "Bye",
+    "hi": "Hello",
+    "greetings": "Hello",
+    "assist": "Help",
+    "assistive": "Help",
+    "sadness": "Sad",
+    "happy": "Happy",
+    "television": "Television",
+    "tv": "Television",
+    "wash": "Wash",
+    "computer": "Computer",
+    "college": "College",
+    "engineer": "Engineer",
+    "worldwide": "World",
+    "language": "Language",
+    "laughing": "Laugh",
+    "study": "Study",
+    "work": "Work",
+    "walk": "Walk",
+    "type": "Type",
+    "golden": "Gold",
+    "beautiful": "Beautiful",
+    "welcome": "Welcome"
+}
